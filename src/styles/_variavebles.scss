@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+$font-family-primary: Montserrat, sans-serif;
+
+// Cores Primarias
+$primary-colors: (
+    "color-green-primary": #307A59,
+    "color-orange-main": #FF6B35,
+    "color-yellow-main": #F7B801,
+    "color-blue-dark": #5394CC,
+    "color-blue-light": #91C6EE,
+    "color-white-off": #171717,
+    "color-beige-dark": #FFDD93,
+    "color-beige-light": #FFF2CE,
+);
+
+// Gradientes de cinza
+$grays: (
+  "0": #FFFFFF,
+  "100": #F6F7FB,
+  "200": #D4DEEA,
+  "300": #E3E7F0,
+  "400": #CBD5DF,
+  "500": #A1AEBF,
+  "600": #718097,
+  "700": #4A5567,
+  "900": #2B2B2B,
+);
+
+// MAPA SASS: Escala Modular de Fontes (Major Second - base 1rem)
+$font-sizes: (
+  "display":   3.375rem, // 54px - Títulos de destaque (Display)
+  "h1":        3.000rem, // 48px - Título Principal da Página
+  "h2":        2.250rem, // 36px - Títulos de Seção
+  "h3":        1.875rem, // 30px - Títulos de Componentes
+  "h4":        1.500rem, // 24px - Títulos de Cards/Subtítulos
+  "base":      1.000rem, // 16px - Texto do Corpo (Nativo do navegador)
+  "small":     0.875rem, // 14px - Legendas, Textos secundários
+  "x-small":   0.750rem  // 12px - Metadados, Badges, Labels muito pequenos
+);
+
+// mixins
+@mixin botao-base($text-color, $width, $bg-color: map-values($map: $primary-colors)) {
+    background-color: $bg-color;
+    color: $text-color;
+    width: $width;
+    font-weight: 500;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+        filter: brightness(0.9);
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+}
