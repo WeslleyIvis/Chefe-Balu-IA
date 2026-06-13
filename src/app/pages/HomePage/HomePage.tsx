@@ -1,21 +1,19 @@
 import React from 'react'
-import bgImage from '../../../assets/bg-home.jpg';
+import { useNavigate } from "react-router";
 import { MenuBar } from '../../components/menubar/MenuBar';
-import iconMore from '../../../assets/icons/iconMore.svg?react'; 
-import iconCamera from '../../../assets/icons/iconCamera.svg?react';
-import iconMicrophone from '../../../assets/icons/iconMicrophone.svg?react';
-import iconArrowUp from '../../../assets/icons/iconArrowUp.svg?react';
-import iconMenuHamburger from '../../../assets/icons/iconMenuHamburguer.svg?react';
-import iconBasket from '../../../assets/icons/iconBasket.svg?react';
 import styles from './HomePage.module.scss';
 
+import bgImage from '../../../assets/bg-home.jpg';
+import IconMore from '../../../assets/icons/iconMore.svg?react'; 
+import IconCamera from '../../../assets/icons/iconCamera.svg?react';
+import IconMicrophone from '../../../assets/icons/iconMicrophone.svg?react';
+import IconArrowUp from '../../../assets/icons/iconArrowUp.svg?react';
+import IconMenuHamburger from '../../../assets/icons/iconMenuHamburguer.svg?react';
+import IconBasket from '../../../assets/icons/iconBasket.svg?react';
+
 export const HomePage = () => {
-  const IconMore = iconMore;
-  const IconCamera = iconCamera;
-  const IconMicrophone = iconMicrophone;
-  const IconArrowUp = iconArrowUp;
-  const IconMenuHamburger = iconMenuHamburger;
-  const IconBasket = iconBasket;
+  const navigate = useNavigate();
+
 
   const lista_sugestoes = [
     {
@@ -88,7 +86,7 @@ export const HomePage = () => {
              <div>
                 <IconCamera className='icon'/>
                 <IconMicrophone className='icon'/>
-                <button >
+                <button onClick={() => navigate("/generateRecipes")}>
                   <IconArrowUp className='icon'/>
                 </button> 
              </div>

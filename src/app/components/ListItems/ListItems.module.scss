@@ -1,0 +1,70 @@
+
+
+.recipeBodyContainer {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 2rem;
+    margin: 0 auto;
+
+    h3 {
+        font-size: var(--font-size-h4);
+        font-weight: 600;
+        color: var(--color-gray-900);
+    }
+
+    .recipeDescription {
+        font-size: var(--font-size-base);
+        color: var(--color-gray-700);
+        line-height: 1.5;
+    }
+
+    .toltipHeader {
+        display: flex;
+        justify-content: space-between;
+        padding: 0 5px 10px 0;
+        border-bottom: 1px solid var(--color-gray-300);
+        margin-bottom: 10px;
+        cursor: pointer;
+
+        div {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+    }
+
+    .listItems {
+        /* Estado Fechado (Escondido) */
+        height: 0;
+        opacity: 0;
+        
+        /* Transição rápida (0.2s ou 0.3s) */
+        transition: width 2s, height 3s, background-color 3s, ease-in 0.5s;
+
+        /* Estado Aberto (Exibido) */
+        &.open {
+            height: 100%; /* Um valor maior do que a altura máxima que a lista pode atingir */
+            opacity: 1;
+            visibility: visible;
+            transform: 0.3s;
+        }
+
+        li {
+            padding-left: 20px;
+            margin-bottom: 15px;
+            color: var(--color-gray-700);
+            font-size: var(--font-size-base);
+        }
+    }
+
+    .arrowToltip {
+        transition: all 0.3 ease;
+        transition: transform 0.2s ease-in-out;
+    }
+
+    .active {
+        transform: rotate(180deg);
+    }
+}
+

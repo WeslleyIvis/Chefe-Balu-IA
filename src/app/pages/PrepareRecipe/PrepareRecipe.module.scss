@@ -1,0 +1,153 @@
+.recipeHeader {
+    display: flex;
+    flex-direction: column;
+    height: 200px;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    position: relative;
+    
+
+    h1 {
+        font-size: var(--font-size-h4);
+        font-weight: 600;
+        color: var(--color-gray-0);
+    }
+
+    img {
+        width: 100%;
+        height: 200px;
+        position: absolute;
+        object-fit: cover;
+        z-index: -2;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: -1;
+    }
+
+    .recipeHeaderOverlay {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+        justify-content: flex-end;
+        height: 100%;
+    }
+
+    .recipeInfoContainer {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+
+        span {
+            display: flex;
+            gap: 5px;
+            background-color: var(--color-gray-0);
+            padding: 5px 10px;
+            border-radius: 5px;
+            color: var(--color-gray-900);
+        }
+    }
+
+    .recipeInfo {
+        background-color: var(--color-gray-0);
+    }
+}
+
+.backButton {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    svg {
+        width: 16px;
+        height: 16px;
+        transform: rotate(270deg);
+
+        path {
+            fill: var(--color-gray-900);
+        }
+    }
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.7);
+    }
+}
+
+.recipeBodyContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 90%;
+    margin: 0 auto;
+
+    h3 {
+        font-size: var(--font-size-h4);
+        font-weight: 600;
+        color: var(--color-gray-900);
+    }
+
+    .recipeDescription {
+        font-size: var(--font-size-base);
+        color: var(--color-gray-700);
+        line-height: 1.5;
+    }
+
+    .toltipHeader {
+        display: flex;
+        justify-content: space-between;
+        padding: 0 5px 10px 0;
+        border-bottom: 1px solid var(--color-gray-300);
+        margin-bottom: 10px;
+        cursor: pointer;
+
+        div {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+    }
+
+    .listItems {
+        /* Estado Fechado (Escondido) */
+        height: 0;
+        opacity: 0;
+        
+        /* Transição rápida (0.2s ou 0.3s) */
+        transition: width 2s, height 3s, background-color 3s, ease-in 0.5s;
+
+        /* Estado Aberto (Exibido) */
+        &.open {
+            height: 200px; /* Um valor maior do que a altura máxima que a lista pode atingir */
+            opacity: 1;
+            visibility: visible;
+            transform: 0.3s;
+        }
+
+        li {
+            padding-left: 20px;
+            margin-bottom: 15px;
+            color: var(--color-gray-700);
+            font-size: var(--font-size-base);
+        }
+    }
+
+    .arrowToltip {
+        transition: all 0.3 ease;
+        transition: transform 0.2s ease-in-out;
+    }
+
+    .active {
+        transform: rotate(180deg);
+    }
+}
+

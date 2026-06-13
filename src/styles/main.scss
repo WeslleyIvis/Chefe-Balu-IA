@@ -37,6 +37,13 @@
     margin: 0;
     padding: 0;
     font-family: var(--font-family-primary);
+    text-decoration: none;
+    list-style: none;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--color-gray-200);
 }
 
 .buttonPrimary {
@@ -47,9 +54,32 @@
     @include v.botao-base($text-color: var(--color-white-off), $width: 100%, $bg-color: var( --color-gray-100));
 }
 
+.buttonTertiary {
+    @include v.botao-base($text-color: var(--color-white-off), $width: 100%, $bg-color: var( --color-yellow-main));
+    
+}
+
 .title-h2-color-white {
     font-size: var(--font-size-h2);
     color: var(--color-gray-0);
+}
+
+.title-h3-color-gray {
+    font-size: 18px;
+    color: #484848;
+    font-weight: 500;
+}
+
+.text-p-description-medium {
+    color: var(--color-gray-700);
+    font-size: var(--font-size-);
+    font-weight: 400;
+}
+
+.text-p-description-low {
+    color: var(--color-gray-500);
+    font-size: var(--font-size-small);
+    font-weight: 400;
 }
 
 .text-description {
@@ -67,7 +97,13 @@
 
 .icon {
     width: 21px;
-    height: 21px;
+    height: 21px;    
+}
+
+.icon-orange {
+    path {
+        fill: var(--color-orange-main);
+    }
 }
 
 .number-selecteds{

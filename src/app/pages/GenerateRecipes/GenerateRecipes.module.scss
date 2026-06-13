@@ -1,0 +1,125 @@
+.containerGenerateRecipes {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 1rem;
+    max-width: var(--max-width-container-mobile);
+    justify-content: center;
+    margin: 0 auto;
+    padding-bottom: 80px;
+}
+
+.IconArrow {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: rgb(122, 54, 54);
+    transform: rotate(270deg);
+
+    path {
+        fill: rgb(122, 54, 54);
+    }
+}
+
+.iconLight {
+    path {
+        fill: #155DFC;
+    }
+}
+
+.containerHeaderInfos {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.flexColumnGap10 {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.flexGap20 {
+    display: flex;
+    gap: 20px;
+}
+
+.flexGap10 {
+    display: flex;
+    gap: 10px;
+}
+
+.containerCardInfo {
+    background: linear-gradient(270deg, #F5349C 0%, #FF6B35 100%); ;
+    border-radius: 8px;
+    padding: 1rem;
+    color: var(--color-gray-0);
+    align-items: center;
+    font-weight: 300;
+    
+    path
+    {
+        fill: var(--color-gray-0);
+    }
+}
+
+.containerCardRecipe {
+    display: flex;
+    overflow: hidden;
+    gap: 20px;
+    border: 1px solid var(--color-gray-300);
+    border-radius: 8px;
+    padding: 10px;
+
+    img {
+        width: 120px;
+        height: auto;
+        border-radius: 8px;
+    }
+
+    .cardRecipeInfos {
+       display: flex;
+       flex-direction: column;
+       gap: 15px;
+
+       p {
+        overflow: hidden;
+       }
+    }
+    
+    .cardTextInfos {
+        padding-bottom: 15px;
+        
+        p {
+            font-size: var(--font-size-small);
+        }
+    }
+
+    .cardRecipeValues {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        p {
+            color: var(--color-gray-600);
+            font-size: var(--font-size-base);
+            font-weight: 500;
+        }
+    }
+
+    .cardRecipeActions {
+        display: flex;
+        justify-content: space-between;
+        
+        gap: 10px;
+        
+
+        button {
+            width: auto;
+            height: 30px;
+            padding: 0 15px;
+        }
+    }
+}

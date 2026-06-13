@@ -5,27 +5,34 @@ import iconLight from '../../../assets/icons/iconLight.svg?react';
 import iconUser from '../../../assets/icons/iconUser.svg?react';
 import styles from './MenuBar.module.scss';
 
+import { useNavigate } from "react-router";
+
 const itemsMenuBar = [
   {
     name: 'Início',
-    icon: iconHome
+    icon: iconHome,
+    navigate: "/homePage"
   },
   {
     name: 'Gerar',
-    icon: iconLight
+    icon: iconLight,
+    navigate: "/homePage"
   },
   {
     name: 'Favoritos',
-    icon: iconHeart
+    icon: iconHeart,
+    navigate: "/homePage"
   },
   {
     name: 'Perfil',
-    icon: iconUser
+    icon: iconUser,
+    navigate: "/homePage"
   }
 ]
 
 export const MenuBar = () => {
   const [activeTab, setActiveTab] = useState<number>(0);
+  const navigate = useNavigate();
 
   return (
     <section className={styles.containerMenuBar}>
@@ -37,7 +44,10 @@ export const MenuBar = () => {
               <div key={index} className={
                 `${styles.menuItem} ${activeTab === index ? styles.active : ''}`
               } 
-                onClick={() => setActiveTab(index)}
+                onClick={() => {
+                  setActiveTab(index)
+                  navigate(item.navigate)
+                }}
             >
               <IconeComponente />
               <p>{item.name} </p>
